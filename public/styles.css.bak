@@ -1,0 +1,48 @@
+:root{
+  --orange:#ff7a18;
+  --muted:#6b7280;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+body{margin:0;background:#f8fafc;color:#0f172a}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;background:#fff;border-bottom:1px solid #eee}
+.brand{background:var(--orange);color:#fff;padding:8px 12px;border-radius:6px;font-weight:700}
+.container{max-width:1200px;margin:28px auto;padding:0 20px}
+.hero h1{font-size:38px;margin:6px 0}
+.hero p{color:var(--muted);margin-bottom:18px}
+.searchBar{display:flex;gap:8px}
+.searchBar input{flex:1;padding:14px;border-radius:8px;border:1px solid #e6e6e6}
+.btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+.btn.ghost{background:transparent}
+.btn.orange{background:var(--orange);color:#fff}
+.features{display:flex;gap:16px;margin:22px 0}
+.card{flex:1;padding:22px;border-radius:10px}
+.card.active{box-shadow:0 8px 20px rgba(15,23,42,0.08);transform:translateY(-4px);border:1px solid rgba(0,0,0,0.04)}
+.card.peach{background:linear-gradient(90deg,#fff0e6,#fff5eb)}
+.card.blue{background:linear-gradient(90deg,#eef2ff,#f8fbff)}
+.card.green{background:linear-gradient(90deg,#ecfdf5,#f7fffb)}
+.content{display:flex;gap:20px}
+.left{flex:1}
+.right{width:480px}
+.chef-list{display:flex;flex-direction:column;gap:12px}
+.chef-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:#fff;border:1px solid #f1f5f9}
+.chef-card img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.chef-meta h4{margin:0}
+.search-results{margin-top:12px}
+.foods-list,.sessions-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.food-item,.session-item{background:#fff;padding:10px;border-radius:10px;border:1px solid #eef2f6}
+.food-item h4,.session-item h4{margin:0 0 6px 0}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,0.4);display:flex;align-items:center;justify-content:center;z-index:10000}
+.modal.hidden{display:none}
+.modal-panel{background:#fff;padding:18px;border-radius:10px;width:480px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+.close{position:absolute;right:10px;top:6px;border:0;background:transparent;font-size:20px}
+.chef-fields label{display:block;margin-top:8px}
+label{display:block;margin:8px 0}
+input,textarea,select{width:100%;padding:8px;border-radius:6px;border:1px solid #e6e6e6}
+.actions{margin-top:12px;text-align:right}
+
+@media (max-width:960px){
+  .content{flex-direction:column}
+  .right{width:100%}
+  .hero h1{font-size:28px}
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discover Authentic Food Experiences</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">KAB</div>
+    <nav>
+      <span id="userGreeting" style="color:var(--muted);margin-right:12px"></span>
+      <button id="signInBtn" class="btn ghost">Sign In</button>
+      <button id="logoutBtn" class="btn ghost hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Discover Authentic Food Experiences</h1>
+      <p>Connect with native chefs and learn culinary traditions from around the world</p>
+
+      <form id="searchForm" class="searchBar">
+        <input id="searchInput" placeholder="e.g. chinese" aria-label="search cuisine" />
+        <button class="btn orange">Search</button>
+      </form>
+    </section>
+
+    <section class="features">
+      <a id="expertCard" class="card peach feature-link" href="/chefs.html" target="_blank" rel="noopener noreferrer">
+        <h3>Expert Chefs</h3>
+        <p>Learn from verified native chefs</p>
+      </a>
+      <a id="liveCard" class="card blue feature-link" href="/sessions.html" target="_blank" rel="noopener noreferrer">
+        <h3>Live Sessions</h3>
+        <p>Interactive cooking classes</p>
+      </a>
+      <a id="globalCard" class="card green feature-link" href="/map.html" target="_blank" rel="noopener noreferrer">
+        <h3>Global Reach</h3>
+        <p>Connect worldwide in real-time</p>
+      </a>
+    </section>
+
+    <section class="content">
+      <div class="left">
+        <h2>Featured Chefs</h2>
+        <div id="chefList" class="chef-list"></div>
+
+        <div id="searchResults" class="search-results">
+          <h3 id="resultsHeading" style="margin-top:18px">Search Results</h3>
+          <div id="foodsList" class="foods-list"></div>
+          <div id="sessionsList" class="sessions-list"></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <h2>Map</h2>
+        <div id="map" style="height:480px;border-radius:10px;overflow:hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail modal for foods/sessions (hidden by default) -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-panel">
+      <button id="closeDetailModal" class="close">×</button>
+      <h3 id="detailTitle">Details</h3>
+      <p id="detailDesc" style="color:var(--muted)"></p>
+      <p id="detailMeta" style="color:var(--muted);margin-top:12px"></p>
+      <div class="actions">
+        <button id="enrollBtn" class="btn orange">Enroll / Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup modal (hidden by default) -->
+  <div id="signupModal" class="modal hidden">
+    <div class="modal-panel">
+      <button id="closeModal" class="close">×</button>
+      <h3 id="modalTitle">Sign Up</h3>
+      <form id="signupForm">
+        <label>I'm a
+          <select id="signupType">
+            <option value="enthusiast">Food Enthusiast</option>
+            <option value="chef">Chef</option>
+          </select>
+        </label>
+
+        <label>Name <input id="name" required /></label>
+        <label>Email <input id="email" type="email" required /></label>
+        <div id="chefFields" class="chef-fields hidden">
+          <label>Cuisine <input id="cuisine" /></label>
+          <label>City <input id="city" /></label>
+          <label>Country <input id="country" /></label>
+          <label>Latitude <input id="lat" type="number" step="any" /></label>
+          <label>Longitude <input id="lng" type="number" step="any" /></label>
+          <label>Short bio <textarea id="bio"></textarea></label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn orange">Create Account</button>
+          <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

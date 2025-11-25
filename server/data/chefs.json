@@ -1,0 +1,42 @@
+[
+  {
+    "id": "chef_1",
+    "name": "Liu Wei",
+    "cuisine": "Chinese",
+    "bio": "Authentic Szechuan flavors and dumpling master.",
+    "avatar": "https://ui-avatars.com/api/?name=Liu+Wei&background=FF7A18&color=fff",
+    "location": { "lat": 31.2304, "lng": 121.4737, "city": "Shanghai", "country": "China" }
+  },
+  {
+    "id": "chef_2",
+    "name": "María González",
+    "cuisine": "Mexican",
+    "bio": "Traditional mole and street tacos from Oaxaca.",
+    "avatar": "https://ui-avatars.com/api/?name=María+González&background=0E9F6E&color=fff",
+    "location": { "lat": 16.8470, "lng": -96.7266, "city": "Oaxaca", "country": "Mexico" }
+  },
+  {
+    "id": "chef_3",
+    "name": "Giulia Rossi",
+    "cuisine": "Italian",
+    "bio": "Handmade pasta and secrets from Emilia-Romagna.",
+    "avatar": "https://ui-avatars.com/api/?name=Giulia+Rossi&background=F97316&color=fff",
+    "location": { "lat": 44.4949, "lng": 11.3426, "city": "Bologna", "country": "Italy" }
+  },
+  {
+    "id": "chef_4",
+    "name": "Aisha Khan",
+    "cuisine": "Indian",
+    "bio": "Home-style curries and regional breads.",
+    "avatar": "https://ui-avatars.com/api/?name=Aisha+Khan&background=2563EB&color=fff",
+    "location": { "lat": 28.6139, "lng": 77.2090, "city": "Delhi", "country": "India" }
+  },
+  {
+    "id": "chef_5",
+    "name": "John Carter",
+    "cuisine": "BBQ",
+    "bio": "Slow-smoked meats and southern comfort.",
+    "avatar": "https://ui-avatars.com/api/?name=John+Carter&background=111827&color=fff",
+    "location": { "lat": 29.7604, "lng": -95.3698, "city": "Houston", "country": "USA" }
+  }
+]

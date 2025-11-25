@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Global Reach - Map</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #mapContainer { height: calc(100vh - 80px); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">KAB</div>
+    <nav style="display:flex;gap:12px;align-items:center">
+      <a href="/" class="btn ghost">Home</a>
+      <a href="/chefs.html" class="btn ghost">Expert Chefs</a>
+      <a href="/sessions.html" class="btn ghost">Live Sessions</a>
+    </nav>
+  </header>
+  <main id="mapContainer"></main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

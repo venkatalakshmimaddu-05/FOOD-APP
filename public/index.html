@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KAB - Discover Authentic Food Experiences</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="showSection('home')" style="cursor:pointer">KAB</div>
+    <nav>
+      <button id="backBtn" class="nav-btn hidden" onclick="goBack()" style="margin-right:12px">← Back</button>
+      <button class="nav-btn" onclick="showSection('home')">Home</button>
+      <button class="nav-btn" onclick="showSection('chefs')">Expert Chefs</button>
+      <button class="nav-btn" onclick="showSection('sessions')">Live Sessions</button>
+      <button class="nav-btn" onclick="showSection('map')">Global Reach</button>
+      <button id="dashboardBtn" class="nav-btn hidden" onclick="showSection('dashboard')">📊 My Dashboard</button>
+      <div id="liveIndicator" class="live-indicator">🔴 <span id="onlineCount">0</span> online</div>
+      <span id="userGreeting" style="color:var(--muted);margin-left:12px"></span>
+      <button id="signInBtn" class="btn ghost">Sign In</button>
+      <button id="logoutBtn" class="btn ghost hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Home Section -->
+    <section id="homeSection" class="page-section">
+      <section class="hero">
+        <h1>Discover Authentic Food Experiences</h1>
+        <p>Connect with native chefs and learn culinary traditions from around the world</p>
+
+        <form id="searchForm" class="searchBar">
+          <input id="searchInput" placeholder="Search by cuisine: thai, chinese, mexican, japanese, korean..." aria-label="search cuisine" />
+          <button class="btn orange">Search</button>
+        </form>
+      </section>
+
+      <section class="features">
+        <div id="expertCard" class="card peach" onclick="showSection('chefs')" style="cursor:pointer">
+          <h3>👨‍🍳 Expert Chefs</h3>
+          <p>Learn from verified native chefs</p>
+        </div>
+        <div id="liveCard" class="card blue" onclick="showSection('sessions')" style="cursor:pointer">
+          <h3>⏱️ Live Sessions</h3>
+          <p>Interactive cooking classes</p>
+        </div>
+        <div id="globalCard" class="card green" onclick="showSection('map')" style="cursor:pointer">
+          <h3>🌍 Global Reach</h3>
+          <p>Connect worldwide in real-time</p>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="left">
+          <h2>Featured Chefs</h2>
+          <div id="chefList" class="chef-list"></div>
+
+          <div id="searchResults" class="search-results">
+            <h3 id="resultsHeading" style="margin-top:28px">Search Results</h3>
+            <div id="foodsList" class="foods-list"></div>
+            <div id="sessionsList" class="sessions-list"></div>
+          </div>
+        </div>
+
+        <div class="right">
+          <h2>Map</h2>
+          <div id="map" style="height:480px;border-radius:10px;overflow:hidden"></div>
+        </div>
+      </section>
+
+      <section style="margin:60px 0">
+        <h2>What Our Community Says</h2>
+        <div class="testimonials">
+          <div class="testimonial">
+            <p class="testimonial-text">"This platform completely changed how I explore food! I've learned authentic recipes from real chefs around the world."</p>
+            <p class="testimonial-author">— Sarah M., Food Enthusiast</p>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-text">"As a chef, I love connecting directly with food enthusiasts. The platform makes it so easy to share my passion."</p>
+            <p class="testimonial-author">— Marco R., Italian Chef</p>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-text">"The live sessions are incredible! I've mastered new techniques and made friends from different continents."</p>
+            <p class="testimonial-author">— Chen L., Cooking Student</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Chefs Section -->
+    <section id="chefsSection" class="page-section hidden">
+      <h2 style="margin-top:20px">Expert Chefs</h2>
+      <p class="muted">Browse verified native chefs from around the world.</p>
+      <div id="chefsContainer" class="chef-list" style="margin-top:18px"></div>
+    </section>
+
+    <!-- Sessions Section -->
+    <section id="sessionsSection" class="page-section hidden">
+      <h2 style="margin-top:20px">Live Sessions</h2>
+      <p class="muted">Interactive cooking classes and workshops.</p>
+      <div id="sessionsContainer" style="margin-top:18px"></div>
+      <div id="sessionCommentsModal" class="modal-overlay hidden" onclick="if(event.target===this)closeSessionComments()">
+        <div class="modal-panel" style="width:90%;max-width:500px;max-height:80vh;display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px">
+            <h3 id="sessionCommentsTitle" style="margin:0">Session Comments</h3>
+            <button onclick="closeSessionComments()" style="border:0;background:transparent;cursor:pointer;font-size:20px">✕</button>
+          </div>
+          <div id="commentsList" style="flex:1;overflow-y:auto;margin-bottom:16px;border:1px solid var(--border);border-radius:6px;padding:12px;background:#fafafa"></div>
+          <div style="display:flex;gap:8px">
+            <input id="commentInput" type="text" placeholder="Add a comment..." style="flex:1;padding:10px;border:1px solid var(--border);border-radius:6px;font-family:inherit" />
+            <button class="btn orange" onclick="submitSessionComment()" style="white-space:nowrap">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="mapSection" class="page-section hidden">
+      <h2 style="margin-top:20px">Global Reach</h2>
+      <p class="muted">Discover chefs from around the world on our interactive map.</p>
+      <div id="mapFullscreen" style="height:calc(100vh - 200px);border-radius:10px;overflow:hidden;margin-top:18px"></div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="page-section hidden">
+      <h2 style="margin-top:20px">My Dashboard</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0">
+        <div class="card peach" style="padding:20px">
+          <h3 id="profileName">Your Profile</h3>
+          <p id="profileType" style="color:var(--muted)">Profile Type</p>
+          <p id="profileEmail" style="color:var(--muted);margin-top:8px">Email</p>
+          <button class="btn orange" style="margin-top:12px" onclick="alert('Profile edit coming soon!')">Edit Profile</button>
+        </div>
+        <div class="card blue" style="padding:20px">
+          <h3>📊 Statistics</h3>
+          <p id="bookingsCount" style="color:var(--muted)">Bookings: 0</p>
+          <p id="sessionsAttended" style="color:var(--muted);margin-top:8px">Sessions Attended: 0</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:30px">Your Booked Sessions</h3>
+      <div id="bookingsList" style="display:grid;gap:12px;margin-top:12px">
+        <p style="color:var(--muted)">No bookings yet. <a href="#" onclick="showSection('sessions');return false">Browse sessions</a></p>
+      </div>
+    </section>
+    <!-- Notifications Panel -->
+    <section id="notificationsPanel" class="notifications-panel">
+      <div class="notifications-header">
+        <h4>🔔 Live Notifications</h4>
+        <button onclick="document.getElementById('notificationsPanel').classList.add('hidden')" style="border:0;background:transparent;cursor:pointer;font-size:16px">✕</button>
+      </div>
+      <div id="notificationsList" style="max-height:300px;overflow-y:auto"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About KAB</h4>
+        <p>We connect food enthusiasts with native chefs worldwide to share authentic culinary traditions and cooking knowledge.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Explore</h4>
+        <a href="/chefs.html">Browse Chefs</a>
+        <a href="/sessions.html">Live Sessions</a>
+        <a href="/map.html">Global Map</a>
+      </div>
+      <div class="footer-section">
+        <h4>Get Involved</h4>
+        <a href="#" onclick="alert('Become a Chef - Coming Soon!')">Become a Chef</a>
+        <a href="#" onclick="alert('Host a Session - Coming Soon!')">Host a Session</a>
+        <a href="#" onclick="alert('Help & Support - Coming Soon!')">Help & Support</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>Email: hello@kabfood.com</p>
+        <p>Follow us on social media @kabfood</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 KAB Food Experiences. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <!-- Detail modal for foods/sessions (hidden by default) -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-panel">
+      <button id="closeDetailModal" class="close">×</button>
+      <h3 id="detailTitle">Details</h3>
+      <p id="detailDesc" style="color:var(--muted)"></p>
+      <p id="detailMeta" style="color:var(--muted);margin-top:12px"></p>
+      <div class="actions">
+        <button id="enrollBtn" class="btn orange">Enroll / Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup modal (hidden by default) -->
+  <div id="signupModal" class="modal hidden">
+    <div class="modal-panel">
+      <button id="closeModal" class="close">×</button>
+      <h3 id="modalTitle">Create Your Account</h3>
+      <form id="signupForm">
+        <label>I'm a
+          <select id="signupType">
+            <option value="enthusiast">Food Enthusiast</option>
+            <option value="chef">Chef</option>
+          </select>
+        </label>
+
+        <label>Full Name <input id="name" required /></label>
+        <label>Email <input id="email" type="email" required /></label>
+        <div id="chefFields" class="hidden">
+          <label>Cuisine Specialty <input id="cuisine" placeholder="e.g., Chinese, Italian, Mexican" /></label>
+          <label>City <input id="city" /></label>
+          <label>Country <input id="country" /></label>
+          <label>Latitude <input id="lat" type="number" step="any" placeholder="e.g., 28.6139" /></label>
+          <label>Longitude <input id="lng" type="number" step="any" placeholder="e.g., 77.2090" /></label>
+          <label>Short bio <textarea id="bio" rows="3" placeholder="Tell us about your culinary journey..."></textarea></label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+          <button type="submit" class="btn orange">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

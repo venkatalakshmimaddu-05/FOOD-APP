@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expert Chefs</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">KAB</div>
+    <nav style="display:flex;gap:12px;align-items:center">
+      <a href="/" class="btn ghost">Home</a>
+      <a href="/sessions.html" class="btn ghost">Live Sessions</a>
+      <a href="/map.html" class="btn ghost">Global Reach</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Expert Chefs</h1>
+    <p class="muted">Browse verified native chefs from around the world.</p>
+    <div id="chefsContainer" class="chef-list" style="margin-top:18px"></div>
+  </main>
+
+  <script src="chefs.js"></script>
+</body>
+</html>
